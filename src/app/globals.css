@@ -1,0 +1,400 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Tema dark adalah default (juga saat JS mati). Tema dipilih lewat data-theme di <html>. */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #070b18;
+  --foreground: #e6edf7;
+  --surface: #0d1529;
+  --muted: rgb(255 255 255 / 0.03);
+  --line: rgb(255 255 255 / 0.08);
+  --brand: #22d3ee;
+  --brand-2: #a78bfa;
+  --brand-3: #f472b6;
+  --grid-line: rgb(129 140 248 / 0.09);
+  --grid-line-strong: rgba(82, 90, 157, 0.13);
+  --aurora-strength: 16%;
+  --circuit-base: rgb(148 163 184 / 0.12);
+  --circuit-muted: rgb(148 163 184 / 0.3);
+  --circuit-pulse: #cffafe;
+  --chip-body: #0d1529;
+  --chip-die: rgb(15 23 42);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --background: #f6f8fc;
+  --foreground: #0b1324;
+  --surface: #ffffff;
+  --muted: rgb(15 23 42 / 0.03);
+  --line: rgb(15 23 42 / 0.1);
+  --brand: #0891b2;
+  --brand-2: #7c3aed;
+  --brand-3: #db2777;
+  --grid-line: rgb(79 70 229 / 0.08);
+  --grid-line-strong: rgb(79 70 229 / 0.105);
+  --aurora-strength: 14%;
+  --circuit-base: rgb(100 116 139 / 0.18);
+  --circuit-muted: rgb(100 116 139 / 0.45);
+  --circuit-pulse: #0e7490;
+  --chip-body: #0d1529;
+  --chip-die: rgb(15 23 42);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-2: var(--brand-2);
+  --color-brand-3: var(--brand-3);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* Cahaya aurora berwarna di belakang konten */
+.bg-aurora {
+  background:
+    radial-gradient(
+      40% 50% at 78% 45%,
+      color-mix(in srgb, var(--brand) var(--aurora-strength), transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      35% 45% at 15% 20%,
+      color-mix(in srgb, var(--brand-2) var(--aurora-strength), transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      30% 40% at 45% 95%,
+      color-mix(in srgb, var(--brand-3) 10%, transparent),
+      transparent 70%
+    );
+}
+
+/* Dominan cyan, ujungnya hanya sedikit bergeser ke biru-ungu (tanpa pink) */
+.text-gradient {
+  background-image: linear-gradient(
+    90deg,
+    var(--brand) 30%,
+    color-mix(in srgb, var(--brand) 60%, var(--brand-2))
+  );
+  background-clip: text;
+  color: transparent;
+}
+
+/* Border gradasi tipis (pakai di elemen dengan border transparan) */
+.border-gradient {
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--brand) 60%, transparent),
+        color-mix(in srgb, var(--brand-2) 35%, transparent),
+        color-mix(in srgb, var(--brand-3) 50%, transparent)
+      )
+      border-box;
+}
+
+/* Grid latar ala PCB, memudar ke tepi */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 70% at 60% 45%, black 30%, transparent 75%);
+}
+
+/* Grid hero: sedikit lebih tegas dari grid biasa, paling terlihat di tengah hero
+   lalu memudar ke semua tepi (termasuk tepi kiri di samping teks) */
+.bg-grid-hero {
+  --grid-line: var(--grid-line-strong);
+  mask-image: radial-gradient(ellipse 70% 85% at 50% 50%, black 25%, transparent 85%);
+}
+
+/* ---------- Animasi masuk & scroll reveal ----------
+   Elemen bertanda data-reveal disembunyikan hanya bila JS aktif (html[data-reveal]),
+   lalu ScrollReveal menambahkan .is-revealed saat elemen masuk viewport.
+   Pakai animation (fill-mode backwards), bukan transition, agar tidak bentrok
+   dengan transition hover milik elemen yang sama. Jeda per elemen: --reveal-delay. */
+
+:root {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  interpolate-size: allow-keywords;
+}
+
+html[data-reveal] [data-reveal]:not(.is-revealed) {
+  opacity: 0;
+}
+
+[data-reveal].is-revealed,
+.animate-enter {
+  animation: reveal-up 0.9s var(--ease-out-expo) var(--reveal-delay, 0ms) backwards;
+}
+
+[data-reveal="fade"].is-revealed {
+  animation-name: reveal-fade;
+}
+
+[data-reveal="scale"].is-revealed {
+  animation-name: reveal-scale;
+}
+
+[data-reveal="line"].is-revealed {
+  transform-origin: left;
+  animation-name: reveal-line;
+  animation-duration: 1.2s;
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(6px);
+  }
+}
+
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes reveal-scale {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+    filter: blur(6px);
+  }
+}
+
+@keyframes reveal-line {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Popover kecil (dropdown bahasa) */
+.animate-pop {
+  transform-origin: top right;
+  animation: pop-in 0.18s var(--ease-out-expo);
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.96);
+  }
+}
+
+/* Panel menu mobile */
+.animate-slide-down {
+  animation: slide-down 0.3s var(--ease-out-expo);
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+/* FAQ: buka/tutup halus (browser modern; lainnya tetap berfungsi tanpa animasi) */
+.faq-item::details-content {
+  block-size: 0;
+  overflow-y: clip;
+  transition:
+    block-size 0.4s var(--ease-out-expo),
+    content-visibility 0.4s allow-discrete;
+}
+
+.faq-item[open]::details-content {
+  block-size: auto;
+}
+
+/* ---------- Animasi chip (hero) ----------
+   Semua path memakai pathLength="1" sehingga dasharray/dashoffset bernilai 0..1.
+   Urutan: jalur menyala dari tepi menuju chip → chip "power on" → arus terus mengalir. */
+
+.circuit-mask {
+  mask-image: radial-gradient(circle at center, black 30%, transparent 68%);
+}
+
+.circuit-trace-lit {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: circuit-draw 1.2s cubic-bezier(0.6, 0, 0.3, 1) var(--delay) forwards;
+}
+
+.circuit-pulse {
+  stroke-dasharray: 0.07 1.5;
+  stroke-dashoffset: 0.07;
+  animation: circuit-pulse var(--dur) linear var(--delay) infinite;
+}
+
+.circuit-fade-in {
+  opacity: 0;
+  animation: circuit-fade 0.4s ease var(--delay) forwards;
+}
+
+.circuit-power {
+  opacity: 0;
+  animation: circuit-power 1s ease 1.5s forwards;
+}
+
+.circuit-glow {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation:
+    circuit-power 1s ease 1.5s forwards,
+    circuit-breathe 4s ease-in-out 2.5s infinite;
+}
+
+/* Kotak inti chip: menyala lembut lalu meredup, jeda tiap kotak berbeda */
+.circuit-core {
+  opacity: 0;
+  animation: circuit-core var(--dur) ease-in-out var(--delay) infinite;
+}
+
+/* Menyala singkat (±⅓ siklus), sisanya padam: hanya beberapa kotak aktif bersamaan */
+@keyframes circuit-core {
+  0%,
+  40%,
+  100% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.75;
+  }
+  22% {
+    opacity: 0.55;
+  }
+}
+
+.circuit-scan {
+  opacity: 0;
+  animation: circuit-scan 3s ease-in-out 2.4s infinite;
+}
+
+@keyframes circuit-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes circuit-pulse {
+  from {
+    stroke-dashoffset: 0.07;
+  }
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+
+@keyframes circuit-fade {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes circuit-power {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  35% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  62% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes circuit-breathe {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes circuit-scan {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  15% {
+    opacity: 0.8;
+  }
+  85% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(84px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  html[data-reveal] [data-reveal]:not(.is-revealed) {
+    opacity: 1;
+  }
+  [data-reveal].is-revealed,
+  .animate-enter,
+  .animate-pop,
+  .animate-slide-down {
+    animation: none;
+  }
+  .faq-item::details-content {
+    transition: none;
+  }
+  .circuit-trace-lit {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .circuit-fade-in,
+  .circuit-power,
+  .circuit-glow {
+    animation: none;
+    opacity: 1;
+  }
+  .circuit-pulse,
+  .circuit-scan,
+  .circuit-core {
+    display: none;
+  }
+}
