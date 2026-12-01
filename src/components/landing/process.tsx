@@ -11,7 +11,7 @@ export function Process({ dict }: { dict: Dictionary }) {
       id="proses"
       className="border-line relative isolate scroll-mt-20 overflow-hidden border-y bg-linear-to-b from-violet-500/[0.06] via-transparent to-cyan-500/[0.06]"
     >
-      <div className="mx-auto max-w-6xl px-4 py-24">
+      <div className="mx-auto max-w-[96rem] px-4 py-24 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow={t.eyebrow}
           title={t.title}

@@ -58,7 +58,7 @@ export function LegalPage({ page, locale }: { page: LegalPageKey; locale: Locale
           className="bg-grid absolute inset-x-0 top-0 -z-10 h-72 opacity-70"
           aria-hidden="true"
         />
-        <div className="mx-auto max-w-6xl px-4 pt-16 pb-24">
+        <div className="mx-auto max-w-[96rem] px-4 pt-16 pb-24 sm:px-6 lg:px-8">
           <header className="animate-enter max-w-3xl">
             <p className="border-brand/25 bg-brand/5 text-brand inline-block rounded-full border px-3 py-1 font-mono text-xs tracking-[0.2em] uppercase">
               {dict.legal.eyebrow}

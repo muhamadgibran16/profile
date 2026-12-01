@@ -26,8 +26,8 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
         aria-hidden="true"
       />
 
-      <div className="mx-auto flex min-h-[min(calc(100svh-4rem),56rem)] max-w-6xl items-center px-4 py-16 lg:py-20">
-        <div className="relative max-w-xl">
+      <div className="mx-auto flex min-h-[min(calc(100svh-4rem),56rem)] max-w-[96rem] items-center px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+        <div className="relative max-w-2xl">
           {/* Samarkan jalur sirkuit yang lewat di bawah teks agar tetap terbaca */}
           <div
             className="bg-background/70 lg:bg-background/60 absolute -inset-x-6 -inset-y-10 -z-10 rounded-[3rem] blur-2xl"

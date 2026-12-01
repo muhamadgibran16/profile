@@ -28,7 +28,7 @@ export async function Footer({ locale, dict }: { locale: Locale; dict: Dictionar
         aria-hidden="true"
       />
 
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr] lg:gap-16">
+      <div className="mx-auto grid max-w-[96rem] gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.4fr_1fr_1fr] lg:gap-16 lg:px-8">
         <div className="sm:col-span-2 lg:col-span-1">
           <Link href={localePath(locale)} className="inline-flex items-center gap-2 font-semibold">
             <Icon name="cpu" className="text-brand size-5" />
@@ -94,7 +94,7 @@ export async function Footer({ locale, dict }: { locale: Locale; dict: Dictionar
       </div>
 
       <div className="border-line border-t">
-        <div className="text-foreground/50 mx-auto flex max-w-6xl flex-col gap-3 px-4 py-5 text-xs sm:flex-row sm:items-center sm:justify-between">
+        <div className="text-foreground/50 mx-auto flex max-w-[96rem] flex-col gap-3 px-4 py-5 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <p>
             © {year} {siteConfig.name}. {t.rights}
           </p>

@@ -21,7 +21,7 @@ export function ContactCta({ locale, dict }: { locale: Locale; dict: Dictionary 
   ];
 
   return (
-    <section id="kontak" className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-24">
+    <section id="kontak" className="mx-auto max-w-[96rem] scroll-mt-20 px-4 pb-24 sm:px-6 lg:px-8">
       <div
         data-reveal="scale"
         className="border-gradient relative isolate overflow-hidden rounded-2xl border border-transparent"

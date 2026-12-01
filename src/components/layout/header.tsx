@@ -32,7 +32,7 @@ export function Header({
 
   return (
     <header className="bg-background/70 sticky top-0 z-50 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4">
+      <div className="mx-auto flex h-16 max-w-[96rem] items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
         <Link href={localePath(locale)} className="flex items-center gap-2 font-semibold">
           <Icon name="cpu" className="text-brand size-5" />
           <span className="text-gradient">{siteConfig.name}</span>

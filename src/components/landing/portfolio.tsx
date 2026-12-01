@@ -14,7 +14,10 @@ export function Portfolio({ dict }: { dict: Dictionary }) {
   const t = dict.portfolio;
 
   return (
-    <section id="portofolio" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-24">
+    <section
+      id="portofolio"
+      className="mx-auto max-w-[96rem] scroll-mt-20 px-4 py-24 sm:px-6 lg:px-8"
+    >
       <SectionHeading
         eyebrow={t.eyebrow}
         title={t.title}

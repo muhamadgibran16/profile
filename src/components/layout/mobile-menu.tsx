@@ -82,7 +82,7 @@ export function MobileMenu({
             id={panelId}
             className="animate-slide-down bg-background border-line absolute inset-x-0 top-full border-b shadow-2xl shadow-black/20"
           >
-            <nav className="mx-auto max-w-6xl px-4 py-4">
+            <nav className="mx-auto max-w-[96rem] px-4 py-4 sm:px-6 lg:px-8">
               <ul className="space-y-1">
                 {items.map((item) => {
                   const isActive = item.id === active;
