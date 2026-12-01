@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { siteConfig } from "@/config/site";
-import { localePath, LOCALES } from "@/i18n/config";
+import { localePath, LOCALES, PAGE_PATHS, type PageKey, pagePath } from "@/i18n/config";
 import { LEGAL_PAGES } from "@/i18n/legal/pages";
 
 // Hanya halaman publik. Halaman dinamis (mis. blog/[slug]) bisa di-fetch lalu di-map di sini.
@@ -32,5 +32,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   }));
 
-  return [...home, ...legal];
+  const pages = (Object.keys(PAGE_PATHS) as PageKey[]).flatMap((page) =>
+    LOCALES.map((locale) => ({
+      url: absolute(pagePath(locale, page)),
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+      alternates: {
+        languages: Object.fromEntries(
+          LOCALES.map((item) => [item, absolute(pagePath(item, page))]),
+        ),
+      },
+    })),
+  );
+
+  return [...home, ...pages, ...legal];
 }

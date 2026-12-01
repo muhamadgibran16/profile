@@ -22,6 +22,27 @@ export const ADVANTAGES: { id: AdvantageId; icon: IconName; accent: Accent }[] =
   { id: "support", icon: "wrench", accent: "amber" },
 ];
 
+type AboutDomainId = keyof Dictionary["aboutPage"]["domains"]["items"];
+type PrincipleId = keyof Dictionary["aboutPage"]["principles"]["items"];
+
+export const ABOUT_DOMAINS: { id: AboutDomainId; icon: IconName; accent: Accent }[] = [
+  { id: "erp", icon: "layers", accent: "emerald" },
+  { id: "b2b", icon: "briefcase", accent: "sky" },
+  { id: "mining", icon: "mountain", accent: "amber" },
+  { id: "cms", icon: "file", accent: "violet" },
+  { id: "crm", icon: "users", accent: "pink" },
+  { id: "payments", icon: "card", accent: "cyan" },
+  { id: "pos", icon: "receipt", accent: "amber" },
+  { id: "more", icon: "sparkles", accent: "emerald" },
+];
+
+export const PRINCIPLES: { id: PrincipleId; icon: IconName; accent: Accent }[] = [
+  { id: "understand", icon: "chat", accent: "cyan" },
+  { id: "maintainable", icon: "wrench", accent: "emerald" },
+  { id: "direct", icon: "briefcase", accent: "violet" },
+  { id: "secure", icon: "shield", accent: "amber" },
+];
+
 export const TECH_STACK = [
   "Next.js",
   "React",
@@ -45,6 +66,8 @@ export type PortfolioProject = {
   kind: PortfolioKind;
   category: PortfolioCategory;
   accent: Accent;
+  // Tahun pengerjaan (untuk urutan timeline di halaman portofolio).
+  year: number;
   tech: string[];
   // Ilustrasi pengganti selama belum ada screenshot asli.
   mockup: MockupVariant;
@@ -57,6 +80,7 @@ export type PortfolioProject = {
 export const PORTFOLIO: PortfolioProject[] = [
   {
     id: "erpDistribution",
+    year: 2021,
     kind: "employment",
     category: "erp",
     accent: "emerald",
@@ -65,6 +89,7 @@ export const PORTFOLIO: PortfolioProject[] = [
   },
   {
     id: "posCoffee",
+    year: 2024,
     kind: "freelance",
     category: "pos",
     accent: "amber",
@@ -73,6 +98,7 @@ export const PORTFOLIO: PortfolioProject[] = [
   },
   {
     id: "contractorProfile",
+    year: 2022,
     kind: "freelance",
     category: "website",
     accent: "cyan",
@@ -81,6 +107,7 @@ export const PORTFOLIO: PortfolioProject[] = [
   },
   {
     id: "skincareLanding",
+    year: 2023,
     kind: "freelance",
     category: "website",
     accent: "pink",
@@ -89,6 +116,7 @@ export const PORTFOLIO: PortfolioProject[] = [
   },
   {
     id: "fleetDashboard",
+    year: 2020,
     kind: "employment",
     category: "custom",
     accent: "sky",
@@ -97,6 +125,7 @@ export const PORTFOLIO: PortfolioProject[] = [
   },
   {
     id: "clinicBooking",
+    year: 2025,
     kind: "personal",
     category: "custom",
     accent: "violet",

@@ -8,7 +8,7 @@ export function Faq({ dict }: { dict: Dictionary }) {
   const t = dict.faq;
 
   return (
-    <section id="faq" className="mx-auto max-w-3xl scroll-mt-20 px-4 sm:px-6 lg:px-8 py-24">
+    <section id="faq" className="mx-auto max-w-3xl scroll-mt-20 px-4 py-24 sm:px-6 lg:px-8">
       <SectionHeading eyebrow={t.eyebrow} title={t.title} highlight={t.highlight} />
 
       <div

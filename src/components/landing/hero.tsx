@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { buttonVariants } from "@/components/ui/button";
 import { siteConfig, whatsappLink } from "@/config/site";
-import { type Locale, localePath } from "@/i18n/config";
+import { type Locale, servicesPath } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { revealDelay } from "@/lib/reveal";
 import { cn } from "@/lib/utils";
@@ -72,7 +72,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
               />
             </a>
             <Link
-              href={localePath(locale, "layanan")}
+              href={servicesPath(locale)}
               className={buttonVariants({ variant: "outline", size: "lg" })}
             >
               {t.secondaryCta}

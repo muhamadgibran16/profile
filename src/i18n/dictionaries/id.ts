@@ -9,6 +9,9 @@ export const id = {
   whatsappMessage: "Halo, saya ingin berdiskusi tentang pembuatan aplikasi/website.",
   header: {
     nav: {
+      contact: "Kontak",
+      about: "Tentang",
+      home: "Beranda",
       services: "Layanan",
       portfolio: "Portofolio",
       process: "Proses",
@@ -37,6 +40,7 @@ export const id = {
     highlight: "dari ujung ke ujung",
     description:
       "Dari halaman promosi sederhana sampai sistem operasional yang kompleks — semuanya dibangun sesuai kebutuhan bisnis Anda.",
+    cta: "Lihat semua layanan",
     items: {
       website: {
         title: "Website & Company Profile",
@@ -72,12 +76,102 @@ export const id = {
       },
     },
   },
+  servicesPage: {
+    meta: {
+      title: "Layanan Pembuatan Website, ERP, POS & Software Custom",
+      description:
+        "Detail layanan pembuatan website, landing page, aplikasi ERP, POS, software custom, dan produk digital — apa yang Anda dapatkan, untuk siapa, dan bagaimana prosesnya.",
+    },
+    eyebrow: "Layanan",
+    title: "Apa yang bisa saya",
+    highlight: "bangun untuk bisnis Anda",
+    description:
+      "Setiap layanan dikerjakan langsung dan disesuaikan dengan alur bisnis Anda. Pilih yang paling dekat dengan kebutuhan, atau ceritakan masalahnya dan kita cari solusinya bersama.",
+    jumpLabel: "Lompat ke layanan",
+    featuresLabel: "Yang Anda dapatkan",
+    idealLabel: "Cocok untuk",
+    stackLabel: "Fokus utama",
+    cta: "Diskusikan layanan ini",
+    items: {
+      website: {
+        intro:
+          "Website yang menjadi wajah digital bisnis Anda: cepat dibuka, tampil rapi di semua perangkat, dan mudah ditemukan di Google.",
+        features: [
+          "Desain custom sesuai identitas brand",
+          "Optimasi kecepatan & SEO dasar",
+          "Form kontak & integrasi WhatsApp",
+          "Panel pengelola konten (opsional)",
+        ],
+        ideal:
+          "Perusahaan, kontraktor, klinik, sekolah, dan UMKM yang butuh kehadiran online profesional.",
+      },
+      landing: {
+        intro:
+          "Satu halaman yang dirancang untuk satu tujuan: mengubah pengunjung iklan menjadi calon pelanggan.",
+        features: [
+          "Struktur copy & layout berorientasi konversi",
+          "Pemasangan Meta Pixel, GA4, dan event tracking",
+          "Tombol WhatsApp & formulir lead",
+          "Dibuat cepat, siap dipakai untuk campaign",
+        ],
+        ideal: "Peluncuran produk, event, promo, dan bisnis yang beriklan di Meta atau Google.",
+      },
+      erp: {
+        intro:
+          "Satukan stok, pembelian, penjualan, keuangan, dan SDM dalam satu sistem agar keputusan tidak lagi bergantung pada spreadsheet.",
+        features: [
+          "Modul disusun sesuai alur kerja bisnis Anda",
+          "Multi cabang, multi gudang, dan hak akses per peran",
+          "Laporan real-time dan ekspor ke Excel/PDF",
+          "Migrasi data dari sistem atau spreadsheet lama",
+        ],
+        ideal:
+          "Distributor, manufaktur kecil, dan perusahaan yang operasionalnya sudah melebihi kapasitas Excel.",
+      },
+      pos: {
+        intro:
+          "Kasir yang cepat dan tetap jalan saat internet putus, lengkap dengan stok dan laporan penjualan harian.",
+        features: [
+          "Transaksi cepat, mendukung online & offline",
+          "Manajemen stok, varian, dan promo",
+          "Cetak struk dan integrasi printer thermal",
+          "Laporan shift, omzet, dan produk terlaris",
+        ],
+        ideal: "Kafe, restoran, toko retail, dan usaha jasa dengan satu atau banyak outlet.",
+      },
+      custom: {
+        intro:
+          "Untuk masalah yang tidak terpecahkan oleh aplikasi siap pakai: sistem yang dibangun khusus mengikuti proses unik Anda.",
+        features: [
+          "Analisis kebutuhan dan rancangan alur sebelum coding",
+          "Dashboard, admin panel, dan aplikasi mobile",
+          "Integrasi API, payment gateway, dan sistem lain",
+          "Otomasi proses yang selama ini manual",
+        ],
+        ideal:
+          "Bisnis dengan alur kerja khusus, tim internal yang butuh alat sendiri, atau startup tahap awal.",
+      },
+      digital: {
+        intro:
+          "Produk digital berskala kecil hingga menengah, dari MVP startup sampai sistem membership dan booking.",
+        features: [
+          "MVP cepat untuk validasi ide",
+          "Sistem membership, booking, dan pembayaran online",
+          "Plugin dan template yang bisa dijual kembali",
+          "Arsitektur siap berkembang saat pengguna bertambah",
+        ],
+        ideal:
+          "Founder, kreator, dan bisnis yang ingin meluncurkan produk digital tanpa membentuk tim besar.",
+      },
+    },
+  },
   portfolio: {
     eyebrow: "Portofolio",
     title: "Proyek yang",
     highlight: "sudah berjalan",
     description:
       "Studi kasus singkat: masalahnya apa, solusinya bagaimana, dan hasilnya seperti apa.",
+    cta: "Lihat perjalanan lengkap",
     legendTitle: "Label proyek:",
     filters: {
       all: "Semua",
@@ -207,6 +301,128 @@ export const id = {
       },
     },
     techTitle: "Teknologi yang saya gunakan",
+  },
+  portfolioPage: {
+    meta: {
+      title: "Portofolio & Perjalanan Proyek",
+      description:
+        "Perjalanan proyek software saya dari waktu ke waktu — ERP, POS, website, dan sistem custom — lengkap dengan masalah, solusi, dan hasilnya.",
+    },
+    eyebrow: "Portofolio",
+    title: "Perjalanan lewat",
+    highlight: "proyek demi proyek",
+    description:
+      "Bukan sekadar daftar hasil kerja. Ini urutan proyek dari waktu ke waktu: apa yang dihadapi, bagaimana diselesaikan, dan apa yang saya bawa ke proyek berikutnya.",
+    startLabel: "Titik mulai",
+    projectsLabel: "proyek",
+    nextEyebrow: "Berikutnya",
+    nextTitle: "Bab selanjutnya bisa jadi proyek Anda",
+    nextDescription:
+      "Ceritakan masalah yang ingin diselesaikan. Konsultasi gratis, dengan estimasi waktu dan biaya yang jelas.",
+  },
+  aboutPage: {
+    meta: {
+      title: "Tentang Saya — Developer ERP, B2B, Mining, CRM & Payment",
+      description:
+        "Software developer berpengalaman di ERP, bisnis B2B, pertambangan, CMS, CRM, sistem pembayaran, dan POS. Kenali cara saya bekerja.",
+    },
+    eyebrow: "Tentang",
+    title: "Developer yang paham",
+    highlight: "alur bisnis, bukan hanya kode",
+    intro: [
+      "Saya software developer yang terbiasa membangun sistem untuk operasional bisnis nyata: dari ERP dan aplikasi kasir, platform B2B, sampai integrasi pembayaran dan sistem untuk industri pertambangan.",
+      "Bekerja di banyak domain membuat saya cepat memahami alur kerja yang baru — siapa yang menginput data, siapa yang menyetujui, dan laporan apa yang sebenarnya dibutuhkan pemilik bisnis. Dari situ baru sistemnya saya rancang.",
+    ],
+    domains: {
+      eyebrow: "Bidang keahlian",
+      title: "Pengalaman lintas",
+      highlight: "industri & sistem",
+      description:
+        "Setiap bidang punya aturan main sendiri. Pengalaman di semuanya membuat saya tahu di mana biasanya masalah tersembunyi.",
+      items: {
+        erp: {
+          title: "ERP",
+          description:
+            "Inventory, pembelian, penjualan, keuangan, dan SDM dalam satu sistem, lengkap dengan approval berjenjang dan laporan lintas modul.",
+        },
+        b2b: {
+          title: "Bisnis B2B",
+          description:
+            "Portal pelanggan dan distributor, harga bertingkat, kontrak, order berulang, dan alur persetujuan antar perusahaan.",
+        },
+        mining: {
+          title: "Pertambangan",
+          description:
+            "Pencatatan operasional lapangan, produksi, alat berat, dan logistik, termasuk kebutuhan data yang akurat dan jejak audit.",
+        },
+        cms: {
+          title: "CMS",
+          description:
+            "Sistem pengelola konten agar tim non-teknis bisa memperbarui website sendiri, dengan peran, draft, dan alur publikasi.",
+        },
+        crm: {
+          title: "CRM",
+          description:
+            "Pencatatan lead dan pelanggan, pipeline penjualan, follow-up, dan riwayat interaksi dalam satu tampilan.",
+        },
+        payments: {
+          title: "Pembayaran",
+          description:
+            "Integrasi payment gateway, virtual account, dan e-wallet, termasuk rekonsiliasi dan penanganan transaksi gagal atau ganda.",
+        },
+        pos: {
+          title: "POS / Kasir",
+          description:
+            "Kasir cepat untuk retail dan F&B, online maupun offline, terhubung ke stok dan laporan penjualan.",
+        },
+        more: {
+          title: "Dan lainnya",
+          description:
+            "Domain baru selalu dimulai dari memahami alur kerjanya lebih dulu. Ceritakan bidang Anda, kita bedah bersama.",
+        },
+      },
+    },
+    principles: {
+      eyebrow: "Cara kerja",
+      title: "Prinsip yang saya",
+      highlight: "pegang di setiap proyek",
+      items: {
+        understand: {
+          title: "Pahami proses dulu, baru kode",
+          description:
+            "Saya mulai dengan memetakan alur kerja dan data, supaya sistem menyelesaikan masalah yang benar.",
+        },
+        maintainable: {
+          title: "Dibangun untuk dirawat",
+          description:
+            "Kode rapi dan terdokumentasi agar mudah dikembangkan, siapa pun yang melanjutkan nanti.",
+        },
+        direct: {
+          title: "Komunikasi langsung",
+          description:
+            "Anda berbicara dengan orang yang mengerjakan, jadi keputusan teknis cepat dan tidak ada yang hilang di tengah.",
+        },
+        secure: {
+          title: "Aman sejak awal",
+          description:
+            "Hak akses, validasi data, dan jejak audit dipikirkan dari awal, bukan ditambal di akhir.",
+        },
+      },
+    },
+    stack: { title: "Teknologi yang saya pakai" },
+    links: { portfolio: "Lihat portofolio", services: "Lihat layanan" },
+  },
+  contactPage: {
+    meta: {
+      title: "Kontak — Diskusikan Proyek Anda",
+      description:
+        "Hubungi saya lewat formulir, WhatsApp, atau email untuk mendiskusikan website, ERP, POS, atau software custom. Konsultasi gratis, dibalas maksimal 1×24 jam kerja.",
+    },
+    eyebrow: "Kontak",
+    title: "Mari bicarakan",
+    highlight: "proyek Anda",
+    description:
+      "Pilih cara yang paling nyaman: isi formulir, chat WhatsApp, atau kirim email. Saya balas maksimal 1×24 jam kerja.",
   },
   faq: {
     eyebrow: "FAQ",

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Icon } from "@/components/landing/icons";
 import { formatWhatsapp, siteConfig, whatsappLink } from "@/config/site";
 import { SERVICES } from "@/constants/landing";
-import { type Locale, localePath } from "@/i18n/config";
+import { type Locale, localePath, pagePath } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { LEGAL_PAGES } from "@/i18n/legal/pages";
 
@@ -48,7 +48,10 @@ export async function Footer({ locale, dict }: { locale: Locale; dict: Dictionar
           <ul className="mt-4 space-y-2.5 text-sm">
             {SERVICES.map((service) => (
               <li key={service.id}>
-                <Link href={localePath(locale, "layanan")} className={linkClass}>
+                <Link
+                  href={pagePath(locale, "services", `layanan-${service.id}`)}
+                  className={linkClass}
+                >
                   {dict.services.items[service.id].title}
                 </Link>
               </li>
@@ -84,7 +87,7 @@ export async function Footer({ locale, dict }: { locale: Locale; dict: Dictionar
           </ul>
           <p className="text-foreground/40 mt-4 text-xs">{t.responseTime}</p>
           <Link
-            href={localePath(locale, "kontak")}
+            href={pagePath(locale, "contact")}
             className="text-brand mt-4 inline-flex items-center gap-1.5 text-sm font-medium hover:underline"
           >
             {t.cta}

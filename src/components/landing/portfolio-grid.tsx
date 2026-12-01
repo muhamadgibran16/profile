@@ -22,19 +22,22 @@ type PortfolioText = Dictionary["portfolio"];
 
 const FILTERS: Filter[] = ["all", "website", "erp", "pos", "custom"];
 
-export function PortfolioGrid({ t }: { t: PortfolioText }) {
+export function PortfolioGrid({ t, limit }: { t: PortfolioText; limit?: number }) {
   const [filter, setFilter] = useState<Filter>("all");
   // Animasi masuk per kartu hanya setelah filter diganti; tampilan awal ditangani scroll reveal.
   const [hasFiltered, setHasFiltered] = useState(false);
 
-  const projects =
+  const filtered =
     filter === "all" ? PORTFOLIO : PORTFOLIO.filter((project) => project.category === filter);
+  // Dengan `limit` (teaser di beranda) filter disembunyikan dan hanya sebagian proyek tampil.
+  const projects = limit ? PORTFOLIO.slice(0, limit) : filtered;
 
   return (
     <>
       <div
         role="group"
         aria-label={t.labels.filter}
+        hidden={Boolean(limit)}
         className="flex flex-wrap justify-center gap-2"
       >
         {FILTERS.map((item) => {
@@ -64,7 +67,10 @@ export function PortfolioGrid({ t }: { t: PortfolioText }) {
         })}
       </div>
 
-      <div key={filter} className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div
+        key={filter}
+        className={cn(limit ? "mt-0" : "mt-10", "grid gap-5 sm:grid-cols-2 lg:grid-cols-3")}
+      >
         {projects.map((project, i) => (
           <ProjectCard
             key={project.id}

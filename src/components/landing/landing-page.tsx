@@ -51,8 +51,8 @@ export function LandingPage({ locale }: { locale: Locale }) {
       <Header locale={locale} dict={dict} />
       <main className="flex-1">
         <Hero locale={locale} dict={dict} />
-        <Services dict={dict} />
-        <Portfolio dict={dict} />
+        <Services locale={locale} dict={dict} />
+        <Portfolio locale={locale} dict={dict} />
         <Process dict={dict} />
         <Advantages dict={dict} />
         <Faq dict={dict} />

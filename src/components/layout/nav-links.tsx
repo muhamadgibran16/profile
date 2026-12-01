@@ -1,27 +1,29 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
-import { useScrollSpy } from "@/hooks/use-scroll-spy";
 import { cn } from "@/lib/utils";
-
-// "kontak" ikut dipantau (tanpa link) agar menu terakhir tidak tetap aktif di section kontak.
-const EXTRA_SECTIONS = ["kontak"];
 
 export type NavItem = { id: string; href: string; label: string };
 
+// Menu aktif mengikuti halaman yang sedang dibuka.
+export function isNavItemActive(item: NavItem, pathname: string) {
+  return pathname === item.href;
+}
+
 export function NavLinks({ items }: { items: NavItem[] }) {
-  const active = useScrollSpy([...items.map((item) => item.id), ...EXTRA_SECTIONS]);
+  const pathname = usePathname();
 
   return (
     <nav className="hidden gap-7 text-sm lg:flex">
       {items.map((item) => {
-        const isActive = item.id === active;
+        const isActive = isNavItemActive(item, pathname);
         return (
           <Link
             key={item.id}
             href={item.href}
-            aria-current={isActive ? "location" : undefined}
+            aria-current={isActive ? "page" : undefined}
             className={cn(
               "after:bg-brand relative transition-colors after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:transition-transform after:duration-300",
               isActive

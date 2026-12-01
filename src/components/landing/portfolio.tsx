@@ -1,4 +1,8 @@
+import Link from "next/link";
+
+import { buttonVariants } from "@/components/ui/button";
 import { PORTFOLIO_KIND_STYLES, type PortfolioKind } from "@/constants/landing";
+import { type Locale, pagePath } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { revealDelay } from "@/lib/reveal";
 import { cn } from "@/lib/utils";
@@ -10,7 +14,7 @@ import { SectionHeading } from "./section-heading";
 
 const KINDS = Object.keys(PORTFOLIO_KIND_STYLES) as PortfolioKind[];
 
-export function Portfolio({ dict }: { dict: Dictionary }) {
+export function Portfolio({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const t = dict.portfolio;
 
   return (
@@ -46,7 +50,20 @@ export function Portfolio({ dict }: { dict: Dictionary }) {
       </div>
 
       <div data-reveal style={revealDelay(4)} className="mt-10">
-        <PortfolioGrid t={t} />
+        <PortfolioGrid t={t} limit={3} />
+      </div>
+
+      <div data-reveal className="mt-10 flex justify-center">
+        <Link
+          href={pagePath(locale, "portfolio")}
+          className={cn(buttonVariants({ variant: "outline", size: "lg" }), "group")}
+        >
+          {t.cta}
+          <Icon
+            name="arrowRight"
+            className="size-4 transition-transform duration-300 group-hover:translate-x-1"
+          />
+        </Link>
       </div>
     </section>
   );

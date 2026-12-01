@@ -11,6 +11,9 @@ export const en: Dictionary = {
   whatsappMessage: "Hi, I'd like to discuss building an app/website.",
   header: {
     nav: {
+      contact: "Contact",
+      about: "About",
+      home: "Home",
       services: "Services",
       portfolio: "Portfolio",
       process: "Process",
@@ -39,6 +42,7 @@ export const en: Dictionary = {
     highlight: "digital solutions",
     description:
       "From a simple promo page to complex operational systems — everything is built around your business needs.",
+    cta: "View all services",
     items: {
       website: {
         title: "Website & Company Profile",
@@ -72,11 +76,101 @@ export const en: Dictionary = {
       },
     },
   },
+  servicesPage: {
+    meta: {
+      title: "Website, ERP, POS & Custom Software Services",
+      description:
+        "Detailed services for websites, landing pages, ERP, POS, custom software, and digital products — what you get, who it's for, and how it works.",
+    },
+    eyebrow: "Services",
+    title: "What I can",
+    highlight: "build for your business",
+    description:
+      "Every service is delivered directly and tailored to how your business works. Pick the closest fit, or describe the problem and we'll find the solution together.",
+    jumpLabel: "Jump to a service",
+    featuresLabel: "What you get",
+    idealLabel: "Best for",
+    stackLabel: "Key focus",
+    cta: "Discuss this service",
+    items: {
+      website: {
+        intro:
+          "A website that is the digital face of your business: fast to load, clean on every device, and easy to find on Google.",
+        features: [
+          "Custom design that matches your brand",
+          "Speed and basic SEO optimization",
+          "Contact form and WhatsApp integration",
+          "Content management panel (optional)",
+        ],
+        ideal:
+          "Companies, contractors, clinics, schools, and small businesses that need a professional online presence.",
+      },
+      landing: {
+        intro: "A single page built for a single goal: turning ad visitors into leads.",
+        features: [
+          "Conversion-focused copy and layout structure",
+          "Meta Pixel, GA4, and event tracking setup",
+          "WhatsApp button and lead form",
+          "Built fast and ready for your campaign",
+        ],
+        ideal:
+          "Product launches, events, promotions, and businesses advertising on Meta or Google.",
+      },
+      erp: {
+        intro:
+          "Bring inventory, purchasing, sales, finance, and HR into one system so decisions no longer depend on spreadsheets.",
+        features: [
+          "Modules shaped around your business workflow",
+          "Multi-branch, multi-warehouse, and role-based access",
+          "Real-time reports with Excel/PDF export",
+          "Data migration from legacy systems or spreadsheets",
+        ],
+        ideal:
+          "Distributors, small manufacturers, and companies whose operations have outgrown Excel.",
+      },
+      pos: {
+        intro:
+          "A fast point of sale that keeps working when the internet drops, with inventory and daily sales reports built in.",
+        features: [
+          "Fast checkout, online and offline",
+          "Inventory, variants, and promo management",
+          "Receipt printing with thermal printer support",
+          "Shift, revenue, and best-seller reports",
+        ],
+        ideal: "Cafés, restaurants, retail shops, and service businesses with one or many outlets.",
+      },
+      custom: {
+        intro:
+          "For problems off-the-shelf apps can't solve: a system built specifically around your unique process.",
+        features: [
+          "Requirements analysis and flow design before coding",
+          "Dashboards, admin panels, and mobile apps",
+          "API, payment gateway, and third-party integrations",
+          "Automation of manual processes",
+        ],
+        ideal:
+          "Businesses with unusual workflows, internal teams needing their own tools, or early-stage startups.",
+      },
+      digital: {
+        intro:
+          "Small to mid-sized digital products, from startup MVPs to membership and booking systems.",
+        features: [
+          "Fast MVPs to validate your idea",
+          "Membership, booking, and online payment systems",
+          "Plugins and templates you can resell",
+          "Architecture ready to grow with your users",
+        ],
+        ideal:
+          "Founders, creators, and businesses launching a digital product without building a large team.",
+      },
+    },
+  },
   portfolio: {
     eyebrow: "Portfolio",
     title: "Projects",
     highlight: "already running",
     description: "Short case studies: what the problem was, how it was solved, and what changed.",
+    cta: "See the full journey",
     legendTitle: "Project labels:",
     filters: {
       all: "All",
@@ -202,6 +296,127 @@ export const en: Dictionary = {
       },
     },
     techTitle: "Technologies I use",
+  },
+  portfolioPage: {
+    meta: {
+      title: "Portfolio & Project Journey",
+      description:
+        "My software project journey over time — ERP, POS, websites, and custom systems — with the problem, solution, and result of each.",
+    },
+    eyebrow: "Portfolio",
+    title: "A journey through",
+    highlight: "project after project",
+    description:
+      "Not just a list of work. This is the sequence of projects over time: what was faced, how it was solved, and what I carried into the next one.",
+    startLabel: "Starting point",
+    projectsLabel: "projects",
+    nextEyebrow: "Next",
+    nextTitle: "The next chapter could be your project",
+    nextDescription:
+      "Tell me the problem you want to solve. Free consultation, with a clear time and cost estimate.",
+  },
+  aboutPage: {
+    meta: {
+      title: "About Me — ERP, B2B, Mining, CRM & Payments Developer",
+      description:
+        "Software developer experienced in ERP, B2B business, mining, CMS, CRM, payment systems, and POS. See how I work.",
+    },
+    eyebrow: "About",
+    title: "A developer who understands",
+    highlight: "business flow, not just code",
+    intro: [
+      "I'm a software developer used to building systems for real business operations: from ERP and point-of-sale apps and B2B platforms to payment integrations and systems for the mining industry.",
+      "Working across many domains means I quickly grasp a new workflow — who enters the data, who approves it, and which reports the business owner actually needs. Only then do I design the system.",
+    ],
+    domains: {
+      eyebrow: "Areas of expertise",
+      title: "Experience across",
+      highlight: "industries & systems",
+      description:
+        "Every field has its own rules. Experience in all of them tells me where problems usually hide.",
+      items: {
+        erp: {
+          title: "ERP",
+          description:
+            "Inventory, purchasing, sales, finance, and HR in one system, with multi-level approvals and cross-module reports.",
+        },
+        b2b: {
+          title: "B2B business",
+          description:
+            "Customer and distributor portals, tiered pricing, contracts, recurring orders, and approval flows between companies.",
+        },
+        mining: {
+          title: "Mining",
+          description:
+            "Field operations, production, heavy equipment, and logistics records, including the need for accurate data and audit trails.",
+        },
+        cms: {
+          title: "CMS",
+          description:
+            "Content management so non-technical teams can update their own website, with roles, drafts, and publishing flows.",
+        },
+        crm: {
+          title: "CRM",
+          description:
+            "Leads and customer records, sales pipeline, follow-ups, and interaction history in a single view.",
+        },
+        payments: {
+          title: "Payments",
+          description:
+            "Payment gateway, virtual account, and e-wallet integrations, including reconciliation and handling failed or duplicate transactions.",
+        },
+        pos: {
+          title: "POS",
+          description:
+            "Fast checkout for retail and F&B, online or offline, connected to inventory and sales reports.",
+        },
+        more: {
+          title: "And more",
+          description:
+            "A new domain always starts with understanding its workflow first. Tell me about your field and we'll dig in together.",
+        },
+      },
+    },
+    principles: {
+      eyebrow: "How I work",
+      title: "Principles I hold",
+      highlight: "on every project",
+      items: {
+        understand: {
+          title: "Understand the process, then code",
+          description:
+            "I start by mapping workflows and data, so the system solves the right problem.",
+        },
+        maintainable: {
+          title: "Built to be maintained",
+          description: "Clean, documented code that is easy to extend, whoever picks it up next.",
+        },
+        direct: {
+          title: "Direct communication",
+          description:
+            "You talk to the person doing the work, so technical decisions are fast and nothing gets lost in between.",
+        },
+        secure: {
+          title: "Secure from the start",
+          description:
+            "Access control, data validation, and audit trails are designed in from day one, not patched on at the end.",
+        },
+      },
+    },
+    stack: { title: "Technologies I use" },
+    links: { portfolio: "See portfolio", services: "See services" },
+  },
+  contactPage: {
+    meta: {
+      title: "Contact — Discuss Your Project",
+      description:
+        "Reach me via form, WhatsApp, or email to discuss a website, ERP, POS, or custom software. Free consultation, reply within 1 business day.",
+    },
+    eyebrow: "Contact",
+    title: "Let's talk about",
+    highlight: "your project",
+    description:
+      "Pick whatever is most comfortable: fill in the form, chat on WhatsApp, or send an email. I reply within 1 business day.",
   },
   faq: {
     eyebrow: "FAQ",

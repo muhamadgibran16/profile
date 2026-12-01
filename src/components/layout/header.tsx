@@ -3,14 +3,13 @@ import Link from "next/link";
 import { Icon } from "@/components/landing/icons";
 import { buttonVariants } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
-import { NAV_ITEMS } from "@/constants/routes";
-import { type Locale, localePath } from "@/i18n/config";
+import { type Locale, localePath, pagePath } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { cn } from "@/lib/utils";
 
 import { LanguageSwitcher } from "./language-switcher";
 import { MobileMenu } from "./mobile-menu";
-import { NavLinks } from "./nav-links";
+import { type NavItem, NavLinks } from "./nav-links";
 import { ThemeToggle } from "./theme-toggle";
 
 export function Header({
@@ -24,11 +23,13 @@ export function Header({
   alternates?: Record<Locale, string>;
 }) {
   const t = dict.header;
-  const navItems = NAV_ITEMS.map((item) => ({
-    id: item.hash,
-    href: localePath(locale, item.hash),
-    label: t.nav[item.key],
-  }));
+  const navItems: NavItem[] = [
+    { id: "home", href: localePath(locale), label: t.nav.home },
+    { id: "services", href: pagePath(locale, "services"), label: t.nav.services },
+    { id: "portfolio", href: pagePath(locale, "portfolio"), label: t.nav.portfolio },
+    { id: "about", href: pagePath(locale, "about"), label: t.nav.about },
+    { id: "contact", href: pagePath(locale, "contact"), label: t.nav.contact },
+  ];
 
   return (
     <header className="bg-background/70 sticky top-0 z-50 backdrop-blur-md">
@@ -42,7 +43,7 @@ export function Header({
           <LanguageSwitcher locale={locale} label={t.languageSwitcher} alternates={alternates} />
           <ThemeToggle label={t.themeToggle} />
           <Link
-            href={localePath(locale, "kontak")}
+            href={pagePath(locale, "contact")}
             className={cn(
               buttonVariants({ variant: "outline", size: "sm" }),
               "hidden sm:inline-flex",
@@ -52,7 +53,7 @@ export function Header({
           </Link>
           <MobileMenu
             items={navItems}
-            cta={{ href: localePath(locale, "kontak"), label: t.contact }}
+            cta={{ href: pagePath(locale, "contact"), label: t.contact }}
             labels={{ open: t.menuOpen, close: t.menuClose }}
           />
         </div>

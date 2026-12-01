@@ -2,13 +2,13 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 import { Icon } from "@/components/landing/icons";
 import { buttonVariants } from "@/components/ui/button";
-import { useScrollSpy } from "@/hooks/use-scroll-spy";
 import { cn } from "@/lib/utils";
 
-import type { NavItem } from "./nav-links";
+import { isNavItemActive, type NavItem } from "./nav-links";
 
 // Menu untuk layar < lg. Panel diposisikan relatif ke <header> (sticky), tepat di bawahnya.
 export function MobileMenu({
@@ -24,7 +24,7 @@ export function MobileMenu({
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const panelId = useId();
-  const active = useScrollSpy([...items.map((item) => item.id), "kontak"]);
+  const pathname = usePathname();
 
   useEffect(() => {
     if (!open) return;
@@ -85,12 +85,12 @@ export function MobileMenu({
             <nav className="mx-auto max-w-[96rem] px-4 py-4 sm:px-6 lg:px-8">
               <ul className="space-y-1">
                 {items.map((item) => {
-                  const isActive = item.id === active;
+                  const isActive = isNavItemActive(item, pathname);
                   return (
                     <li key={item.id}>
                       <Link
                         href={item.href}
-                        aria-current={isActive ? "location" : undefined}
+                        aria-current={isActive ? "page" : undefined}
                         onClick={() => setOpen(false)}
                         className={cn(
                           "flex items-center justify-between rounded-lg px-3 py-3 text-base transition-colors outline-none",
