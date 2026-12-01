@@ -21,7 +21,21 @@ export function ThemeToggle({ label }: { label: string }) {
 
   function toggleTheme() {
     const next = dark ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
+    const root = document.documentElement;
+    const apply = () => {
+      root.dataset.theme = next;
+    };
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      apply();
+    } else if (document.startViewTransition) {
+      // Crossfade seluruh halaman agar semua elemen berganti warna bersamaan.
+      document.startViewTransition(apply);
+    } else {
+      root.classList.add("theme-fade");
+      apply();
+      window.setTimeout(() => root.classList.remove("theme-fade"), 450);
+    }
     try {
       localStorage.setItem(THEME_STORAGE_KEY, next);
     } catch {
