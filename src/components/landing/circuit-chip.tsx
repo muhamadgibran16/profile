@@ -184,7 +184,7 @@ export function CircuitChip({ className }: { className?: string }) {
         </g>
       ))}
 
-      {/* Badan chip: sengaja gelap di kedua tema, seperti chip asli (--chip-body) */}
+      {/* Badan chip: gelap di tema dark, putih di tema light (--chip-body) */}
       <rect
         x={chipStart}
         y={chipStart}
@@ -192,7 +192,7 @@ export function CircuitChip({ className }: { className?: string }) {
         height={chipSize}
         rx={14}
         fill="var(--chip-body)"
-        stroke="rgb(148 163 184 / 0.3)"
+        stroke="var(--chip-edge)"
         strokeWidth={1.5}
       />
       <rect
@@ -207,7 +207,7 @@ export function CircuitChip({ className }: { className?: string }) {
         strokeOpacity={0.8}
         strokeWidth={1.5}
       />
-      <circle cx={chipStart + 18} cy={chipStart + 18} r={4} fill="rgb(148 163 184 / 0.4)" />
+      <circle cx={chipStart + 18} cy={chipStart + 18} r={4} fill="var(--chip-edge)" />
 
       {/* Die: menyala saat power on, lalu garis scan bergerak turun */}
       <rect
@@ -217,7 +217,7 @@ export function CircuitChip({ className }: { className?: string }) {
         height={100}
         rx={8}
         fill="var(--chip-die)"
-        stroke="rgb(148 163 184 / 0.2)"
+        stroke="var(--chip-edge-soft)"
       />
       <g className="circuit-power">
         <rect

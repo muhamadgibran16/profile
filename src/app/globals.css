@@ -22,6 +22,8 @@
   --circuit-pulse: #cffafe;
   --chip-body: #0d1529;
   --chip-die: rgb(15 23 42);
+  --chip-edge: rgb(148 163 184 / 0.3);
+  --chip-edge-soft: rgb(148 163 184 / 0.2);
 }
 
 [data-theme="light"] {
@@ -40,8 +42,10 @@
   --circuit-base: rgb(100 116 139 / 0.18);
   --circuit-muted: rgb(100 116 139 / 0.45);
   --circuit-pulse: #0e7490;
-  --chip-body: #0d1529;
-  --chip-die: rgb(15 23 42);
+  --chip-body: #d4eaff;
+  --chip-die: #ebebeb;
+  --chip-edge: rgb(100 116 139 / 0.4);
+  --chip-edge-soft: rgb(100 116 139 / 0.3);
 }
 
 @theme inline {
